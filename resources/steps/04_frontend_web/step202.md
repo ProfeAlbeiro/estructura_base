@@ -10,7 +10,7 @@
 <br>2.7. **[Solución de Problemas Comunes](#27--solución-de-problemas-comunes)**
 <br>2.8. **[Recursos Adicionales](#28--recursos-adicionales)**
 
-**<div align="center"><a href="step00.md">Curso React</a></div>**
+**<div align="center"><a href="step000.md">Curso React</a></div>**
 
 ---
 
@@ -48,7 +48,7 @@
 
 #### 2.1.2. ¿Por qué existe JSX?
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Sin JSX**, un componente se escribiría así (Modifica el archivo `src/App.jsx`):
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Sin JSX**, un componente se escribiría así (Modifique el archivo `src/App.jsx`):
 
 ```javascript
 // src/App.jsx
@@ -68,7 +68,7 @@ function App({ nombre }) {
 export default App
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Con JSX**, el mismo componente es (Modifica el archivo `src/App.jsx`):
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Con JSX**, el mismo componente es (Modifique el archivo `src/App.jsx`):
 
 ```jsx
 // src/App.jsx
@@ -82,7 +82,7 @@ function App({ nombre }) {
 export default App
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Ambos producen exactamente lo mismo en el DOM.** El JSX es solo una forma **más cómoda de escribir** lo mismo.
+> **Ambos producen exactamente lo mismo en el DOM.** El JSX es solo una forma **más cómoda de escribir** lo mismo.
 
 #### 2.1.3. ¿Qué hace Vite con el JSX?
 
@@ -92,7 +92,7 @@ export default App
 2. **Transforma** cada etiqueta a `jsx()` o `jsxs()` (la versión moderna de `React.createElement`).
 3. **Sirve** el JavaScript resultante al navegador.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Usted **nunca ve** este paso — pero entenderlo le ayuda a comprender por qué ciertos errores de JSX son **errores de compilación** (aparecen en la terminal antes de llegar al navegador).
+> Usted **nunca ve** este paso — pero entenderlo le ayuda a comprender por qué ciertos errores de JSX son **errores de compilación** (aparecen en la terminal antes de llegar al navegador).
 
 #### 2.1.4. La regla fundamental
 
@@ -256,7 +256,7 @@ return (
 
 #### 2.3.1. Las llaves `{}` son la puerta a JavaScript
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Dentro del JSX, **cualquier cosa entre `{}` se evalúa como JavaScript** (Modifica el archivo `src/App.jsx`).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Dentro del JSX, **cualquier cosa entre `{}` se evalúa como JavaScript** (Modifique el archivo `src/App.jsx`).
 
 ```jsx
 // src/App.jsx
@@ -301,7 +301,7 @@ export default App
 | `{for (...) {...}}`                    | ❌        | `for` es un **statement**, no una expresión |
 | `{const x = 1}`                        | ❌        | Es una **declaración**, no una expresión    |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Regla:** dentro de `{}` solo va lo que **produce un valor**. Para condicionales, use el operador ternario `? :` o el operador `&&`. Para bucles, use `array.map()`.
+> **Regla:** dentro de `{}` solo va lo que **produce un valor**. Para condicionales, use el operador ternario `? :` o el operador `&&`. Para bucles, use `array.map()`.
 
 #### 2.3.4. Condicionales en JSX: dos formas
 
@@ -321,7 +321,7 @@ export default App
 
 #### 2.3.5. Listas en JSX
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Para renderizar una lista, use `array.map()` y asigne una `key` única a cada elemento (Modifica el archivo `src/App.jsx`):
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Para renderizar una lista, use `array.map()` y asigne una `key` única a cada elemento (Modifique el archivo `src/App.jsx`):
 
 ```jsx
 // src/App.jsx
@@ -346,7 +346,7 @@ function App() {
 export default App
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **La `key` es obligatoria.** React la usa para saber qué elemento cambió, se agregó o se eliminó. Sin `key`, React re-renderiza toda la lista y se pierde el estado de los hijos. Use el **ID** del dato, nunca el índice del array (a menos que la lista sea estática).
+> **La `key` es obligatoria.** React la usa para saber qué elemento cambió, se agregó o se eliminó. Sin `key`, React re-renderiza toda la lista y se pierde el estado de los hijos. Use el **ID** del dato, nunca el índice del array (a menos que la lista sea estática).
 
 **<div align="right"><a href="#2-jsx-html-dentro-de-javascript">Volver</a></div>**
 
@@ -354,9 +354,9 @@ export default App
 
 ## 2.4. JSX en nuestro proyecto: análisis línea por línea
 
-#### 2.4.1. Actualizar LoadingSpinner.jsx
+#### 2.4.1. Analizar LoadingSpinner.jsx
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo `src/views/common/LoadingSpinner.jsx` con este contenido:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Verifique que el archivo `src/views/common/LoadingSpinner.jsx` con este contenido:
 
 ```jsx
 // src/views/common/LoadingSpinner.jsx
@@ -384,11 +384,11 @@ export default LoadingSpinner
 | `}`                                        | Cierra la función                                                  |
 | `export default LoadingSpinner`            | Exporta el componente                                              |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Observe:** todo es HTML "traducido" a JSX. `className` en vez de `class`. `<div>` con cierre explícito. No hay `{}` porque no hay variables.
+> **Observe:** todo es HTML "traducido" a JSX. `className` en vez de `class`. `<div>` con cierre explícito. No hay `{}` porque no hay variables.
 
 #### 2.4.2. Actualizar LoginView.jsx
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo `src/views/auth/LoginView.jsx` con este contenido:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifique el archivo `src/views/auth/LoginView.jsx` con este contenido:
 
 ```jsx
 // src/views/auth/LoginView.jsx
@@ -406,13 +406,11 @@ const LoginView = () => {
 export default LoginView
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Análisis:** cumple las 6 reglas de JSX. Tiene un solo raíz (`login-container`), usa `className`, cierra todas las etiquetas, no tiene `style` en línea, no tiene comentarios y no tiene listas.
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Lo que le falta:** el formulario real. Eso lo escribimos en la sección **2.5**.
+> **Análisis:** cumple las 6 reglas de JSX. Tiene un solo raíz (`login-container`), usa `className`, cierra todas las etiquetas, no tiene `style` en línea, no tiene comentarios y no tiene listas. <br><br>**Lo que le falta:** el formulario real. Eso lo escribimos en la sección **2.5**.
 
 #### 2.4.3. Actualizar DashboardView.jsx
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo `src/views/dashboard/DashboardView.jsx` con este contenido:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifique el archivo `src/views/dashboard/DashboardView.jsx` con este contenido:
 
 ```jsx
 // src/views/dashboard/DashboardView.jsx 
@@ -428,7 +426,7 @@ const DashboardView = () => {
 export default DashboardView
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Aquí ya hay un problema de diseño:** el dashboard final tendrá **más de un hijo** (header, stats, tabla). Por ahora es solo un `<div>` raíz con `<h1>` y `<p>`. En el paso 3 (componentes) y 8 (React Router) lo iremos ampliando.
+> **Aquí ya hay un problema de diseño:** el dashboard final tendrá **más de un hijo** (header, stats, tabla). Por ahora es solo un `<div>` raíz con `<h1>` y `<p>`. En el paso 3 (componentes) y 8 (React Router) lo iremos ampliando.
 
 **<div align="right"><a href="#2-jsx-html-dentro-de-javascript">Volver</a></div>**
 
@@ -510,12 +508,12 @@ export default LoginView
 | `<strong>` + `<br />`                 | HTML normal traducido a JSX. `<br>` va cerrado como `<br />`.           |
 | Texto `[la que usaste para hashear]`  | Texto literal (no es variable, va sin `{}`).                            |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Observe lo que NO hicimos:** no pusimos `value` ni `onChange` en los inputs. ¿Por qué? Porque son **formularios no controlados** — todavía no sabemos manejar el estado (eso es el paso 4: `useState`). En el paso 6 los convertiremos en **formularios controlados**.
+> **Observe lo que NO hicimos:** no pusimos `value` ni `onChange` en los inputs. ¿Por qué? Porque son **formularios no controlados** — todavía no sabemos manejar el estado (eso es el paso 4: `useState`). En el paso 6 los convertiremos en **formularios controlados**.
 
 
 #### 2.5.3. Actualizar App.jsx
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo `src/App.jsx` con este contenido:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifique el archivo `src/App.jsx` con este contenido:
 
 ```jsx
 // src/App.jsx
@@ -545,13 +543,6 @@ export default App
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Los estilos CSS completos los escribiremos en el **Paso 6 (formularios)** o en el **Paso 8 (React Router)**, según convenga. Por ahora, lo importante es que **la estructura HTML esté correcta**.
 
-#### 2.5.5. Ejercicio autónomo
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Ahora usted:** reemplace el esqueleto de `src/views/auth/RegisterView.jsx` con el JSX estático del registro. **Pista:** el proyecto original tiene 6 campos (`name`, `lastname`, `email`, `phone`, `password`, `confirmPassword`) y un `<select>` para el rol.
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **No se preocupe por la lógica todavía.** Solo estructura visual. Use los `className` que ya existen en `src/styles/Register.css` del proyecto original como referencia (o invente los suyos).
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Si se atasca, revise el código de `RegisterView.jsx` que le compartí al inicio del curso (está en el archivo de contexto). **Pero intente primero por su cuenta** — es el mejor ejercicio de este capítulo.
 
 **<div align="right"><a href="#2-jsx-html-dentro-de-javascript">Volver</a></div>**
 
@@ -690,9 +681,9 @@ return (
 <div align="center">
   <table border="0">
     <tr>      
-      <td align="center">1. <a href="step0201.md">¿Qué es React?</a></td>
-      <td align="center"><a href="step00.md">Curso React</a></td>
-      <td align="center">3. <a href="step0203.md">Componentes funcionales y props</a></td>
+      <td align="center">1. <a href="step201.md">¿Qué es React?</a></td>
+      <td align="center"><a href="step000.md">Curso React</a></td>
+      <td align="center">3. <a href="step203.md">Componentes funcionales y props</a></td>
     </tr>
   </table>
 </div>

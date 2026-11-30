@@ -11,7 +11,7 @@
 <div align="center">
   <table border="0">
     <tr>
-      <td align="center"><a href="step00.md">Curso React</a></td>
+      <td align="center"><a href="step000.md">Curso React</a></td>
     </tr>
   </table>
 </div>

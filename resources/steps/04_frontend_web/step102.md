@@ -8,7 +8,7 @@
 <br>2.5. **[Solución Problemas Comunes](#25--solución-de-problemas-comunes)**
 <br>2.6. **[Recursos Adicionales](#26--recursos-adicionales)**
 
-**<div align="center"><a href="step00.md">Curso React</a></div>**
+**<div align="center"><a href="step000.md">Curso React</a></div>**
 
 ---
 
@@ -40,10 +40,12 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Estando en VS Code, presionar `CTRL + SHIFT + Ñ` para abrir una terminal integrada.
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Cambie el nombre de la terminal por `frontend`, dando click a la terminal y presionando la tecla `F2`.
+
 #### 2.1.3. Navegar a la carpeta del frontend web
 
 ```powershell
-cd frontend_web
+cd 04_frontend_web
 ```
 
 #### 2.1.4. Ejecutar el generador de Vite
@@ -512,9 +514,9 @@ npm install -D @vitejs/plugin-react eslint
 <div align="center">
   <table border="0">
     <tr>      
-      <td align="center">1. <a href="step0101.md">Entorno de Desarrollo</a></td>
-      <td align="center"><a href="step00.md">Curso React</a></td>
-      <td align="center">3. <a href="step0103.md">Estructura del Proyecto</a></td>
+      <td align="center">1. <a href="step101.md">Entorno de Desarrollo</a></td>
+      <td align="center"><a href="step000.md">Curso React</a></td>
+      <td align="center">3. <a href="step103.md">Estructura del Proyecto</a></td>
     </tr>
   </table>
 </div>

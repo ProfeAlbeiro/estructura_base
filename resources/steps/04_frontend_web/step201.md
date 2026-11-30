@@ -11,7 +11,7 @@
 <br>1.8. **[Solución de Problemas Comunes](#18--solución-de-problemas-comunes)**
 <br>1.9. **[Recursos Adicionales](#19--recursos-adicionales)**
 
-**<div align="center"><a href="step00.md">Curso React</a></div>**
+**<div align="center"><a href="step000.md">Curso React</a></div>**
 
 ---
 
@@ -61,7 +61,7 @@ Datos (estado)  ───►  React  ───►  HTML en pantalla
 
 > **"Usted describe cómo debe verse la interfaz para un estado dado, y React se encarga de mantener el DOM sincronizado con ese estado."**
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Compare con el enfoque **imperativo** (JS clásico):
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Enfoque Imperativo** (JS Clásico). Cree un archivo denominado `scripts.js` y modifique el archivo `index.html`. Con el servicio iniciado compruebe el navegador (Elimine el archivo `scripts.js` cuando termine):
 
 ```javascript
 // JS clásico (imperativo): "haz esto, luego aquello"
@@ -70,16 +70,58 @@ titulo.textContent = 'Hola'
 titulo.style.color = 'red'
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Con React (declarativo):
+```html
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sistema de Información Web con React + MVC + JWT" />
+    <title>Frontend Web</title>
+  </head>
+  <body>
+    <div id="root">
+      <div id="titulo"></div>
+    </div>
+    <script src="scripts.js"></script>
+    <!-- <script type="module" src="/src/main.jsx"></script> -->
+  </body>
+</html>
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Enfoque Declarativo** (Con React). Modifique el archivo `src/App.jsx` y deje el `index.html` como estaba:
 
 ```jsx
 // React (declarativo): "así debe verse cuando el estado es este"
-function Titulo({ texto }) {
-  return <h1 style={{ color: 'red' }}>{texto}</h1>
+import './App.css'
+
+function App() {  
+  const nombre = 'María'
+  return <h1 style={{ color: 'red' }}>{nombre}</h1>  
 }
+
+export default App
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; La diferencia no es solo sintáctica: en React **usted nunca toca el DOM directamente**. Solo dice *qué* mostrar y React decide *cómo* hacerlo.
+```html
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sistema de Información Web con React + MVC + JWT" />
+    <title>Frontend Web</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+> La diferencia no es solo sintáctica: en React **usted nunca toca el DOM directamente**. Solo dice *qué* mostrar y React decide *cómo* hacerlo.
 
 **<div align="right"><a href="#1-qué-es-react--mentalidad-de-componentes">Volver</a></div>**
 
@@ -132,27 +174,42 @@ function Titulo({ texto }) {
 2. **Devuelve** un fragmento de interfaz (JSX, que se ve como HTML).
 3. Tiene un **nombre con mayúscula inicial** (obligatorio).
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifique los archivos `src/App.jsx` y `src/main.jsx`:
+
 ```jsx
-function Saludo({ nombre }) {
-  return <h2>Hola, {nombre}</h2>
+// src/App.jsx
+import './App.css'
+
+function App({ nombre }) {  
+  return <h2>Hola, {nombre}</h2>  
 }
+
+export default App
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Ese componente se puede **usar como si fuera una etiqueta HTML**:
+> Ese componente se puede **usar como si fuera una etiqueta HTML**:
 
 ```jsx
-<Saludo nombre="María" />
-<Saludo nombre="Pedro" />
-<Saludo nombre="Ana" />
+// src/main.jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App nombre="María" />
+    <App nombre="Pedro" />
+    <App nombre="Ana" />
+  </React.StrictMode>,
+)
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Cada uso del componente **renderiza un `<h2>` independiente**. Esto es lo que se llama **reutilización**.
+> Cada uso del componente **renderiza un `<h2>` independiente**. Esto es lo que se llama **reutilización**.
 
 #### 1.3.2. La regla de oro
 
-> **"Si una parte de la interfaz se repite, se hace componente. Si una parte de la interfaz tiene su propio estado, se hace componente. Si una parte de la interfaz es lo bastante compleja como para merecer un nombre, se hace componente."**
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **No existe un tamaño "correcto"** de componente. Un componente puede ser una sola línea (`<LoadingSpinner />`) o cientos de líneas (un dashboard completo).
+> **"Si una parte de la interfaz se repite, se hace componente. Si una parte de la interfaz tiene su propio estado, se hace componente. Si una parte de la interfaz es lo bastante compleja como para merecer un nombre, se hace componente."** <br><br> **No existe un tamaño "correcto"** de componente. Un componente puede ser una sola línea (`<LoadingSpinner />`) o cientos de líneas (un dashboard completo).
 
 #### 1.3.3. Árbol de componentes
 
@@ -172,9 +229,7 @@ App (raíz)
         └── UserDetails
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Cada caja del árbol es un archivo `.jsx` en `src/views/` de nuestro esqueleto del Paso 3.
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Los componentes **se componen** unos dentro de otros. Por eso React se llama "React": porque permite **componer** UI a partir de piezas.
+> Cada caja del árbol es un archivo `.jsx` en `src/views/` de nuestro esqueleto del Paso 3. Los componentes **se componen** unos dentro de otros. Por eso React se llama "React": porque permite **componer** UI a partir de piezas.
 
 **<div align="right"><a href="#1-qué-es-react--mentalidad-de-componentes">Volver</a></div>**
 
@@ -184,11 +239,13 @@ App (raíz)
 
 #### 1.4.1. Estructura mínima
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Todo componente funcional tiene **tres partes**:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Todo componente funcional tiene **tres partes**. Modifica el archivo `src/App.jsx`:
 
 ```jsx
-// 1. Declaración (función con mayúscula)
-function MiComponente(props) {
+// src/App.jsx
+import './App.css'
+
+function App({props}) {
   // 2. Lógica (opcional): cálculos, estado, efectos
   const mensaje = 'Hola'
 
@@ -196,13 +253,13 @@ function MiComponente(props) {
   return (
     <div>
       <h1>{mensaje}</h1>
-      <p>{props.descripcion}</p>
+      <p>{props}</p>
     </div>
   )
 }
 
 // 4. Exportación (para poder importarlo desde otro archivo)
-export default MiComponente
+export default App
 ```
 
 | Parte            | ¿Qué hace?                                        | ¿Obligatoria? |
@@ -211,6 +268,24 @@ export default MiComponente
 | **Lógica**       | Variables, hooks (`useState`, `useEffect`…)       | ❌ No          |
 | **Retorno JSX**  | Devuelve **un solo** elemento raíz                | ✅ Sí          |
 | **Exportación**  | Permite importarlo desde otro archivo             | ✅ Sí          |
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo `src/main.jsx` para visualizarlo:
+
+```jsx
+// src/main.jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App props="María" />
+    <App props="Pedro" />
+    <App props="Ana" />
+  </React.StrictMode>,
+)
+```
 
 #### 1.4.2. Reglas inquebrantables
 
@@ -246,7 +321,7 @@ return (
 
 #### 1.4.3. Ejemplo aplicado a nuestro proyecto
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Mire el archivo `src/views/common/LoadingSpinner.jsx` del esqueleto del Paso 3:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifique el archivo `src/views/common/LoadingSpinner.jsx`:
 
 ```jsx
 // src/views/common/LoadingSpinner.jsx
@@ -276,9 +351,7 @@ export default LoadingSpinner
 | `}`                                     | Cierra el cuerpo de la función                                     |
 | `export default LoadingSpinner`         | Exporta el componente para que `App.jsx` pueda importarlo          |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Observe:** este componente **no recibe props** (no hay `{ props }` en los paréntesis), porque no necesita datos externos. Solo pinta un spinner estático.
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Observe también:** usa `className` en lugar de `class`. En JSX, `class` es una palabra reservada de JavaScript, así que React usa `className`.
+> **Observe:** Este componente **no recibe props** (no hay `{ props }` en los paréntesis), porque no necesita datos externos. Solo pinta un spinner estático. **Observe también:** Usa `className` en lugar de `class`. En JSX, `class` es una palabra reservada de JavaScript, así que React usa `className`.
 
 **<div align="right"><a href="#1-qué-es-react--mentalidad-de-componentes">Volver</a></div>**
 
@@ -288,7 +361,7 @@ export default LoadingSpinner
 
 #### 1.5.1. ¿Dónde arranca todo?
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; En el Paso 3 creamos este esqueleto. El **punto de entrada** es `src/main.jsx`:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; El **punto de entrada** es `src/main.jsx`, modifique nuevamente el archivo:
 
 ```jsx
 // src/main.jsx (esqueleto del Paso 3, todavía sin BrowserRouter)
@@ -321,20 +394,32 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Del archivo `index.html` (creado por Vite):
 
 ```html
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sistema de Información Web con React + MVC + JWT" />
+    <title>Frontend Web</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Flujo completo:** el navegador carga `index.html` → el `<script>` ejecuta `main.jsx` → `main.jsx` monta `<App />` dentro de `<div id="root">` → a partir de ahí, **todo lo que se ve** es un árbol de componentes.
+> **Flujo completo:** el navegador carga `index.html` → el `<script>` ejecuta `main.jsx` → `main.jsx` monta `<App />` dentro de `<div id="root">` → a partir de ahí, **todo lo que se ve** es un árbol de componentes.
 
 #### 1.5.3. El componente `App`
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; En el esqueleto del Paso 3, `App.jsx` es este:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifique el archivo `App.jsx`:
 
 ```jsx
 // src/App.jsx
+import './App.css'
+
 function App() {
   return (
     <div>
@@ -347,7 +432,7 @@ function App() {
 export default App
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Es el componente raíz** de toda la aplicación. En el paso 8 (React Router) lo convertiremos en el que define las **rutas** entre `Login`, `Register` y `Dashboard`.
+> **Es el componente raíz** de toda la aplicación. En el paso 8 (React Router) lo convertiremos en el que define las **rutas** entre `Login`, `Register` y `Dashboard`.
 
 **<div align="right"><a href="#1-qué-es-react--mentalidad-de-componentes">Volver</a></div>**
 
@@ -397,7 +482,7 @@ export default App
 | Input de contraseña             | ❌ No               | (HTML nativo)           | Ídem                                          |
 | Botón "Iniciar Sesión"          | ❌ No               | (HTML nativo)           | Un `<button>` ya es un componente            |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Regla aplicada:** no se hacen componentes de cosas que el navegador ya tiene (`<input>`, `<button>`, `<p>`…). Solo se hacen componentes de **cosas compuestas** o que **se repiten**.
+> **Regla aplicada:** no se hacen componentes de cosas que el navegador ya tiene (`<input>`, `<button>`, `<p>`…). Solo se hacen componentes de **cosas compuestas** o que **se repiten**.
 
 #### 1.6.3. El árbol resultante
 
@@ -411,7 +496,7 @@ LoginView
 └── <div demo footer>
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Observe:** `AlertMessage` y `LoadingSpinner` **no son exclusivos del login**. En el dashboard, `UsersView` también los usa. Por eso viven en `src/views/common/` — son **compartidos** entre vistas.
+> **Observe:** `AlertMessage` y `LoadingSpinner` **no son exclusivos del login**. En el dashboard, `UsersView` también los usa. Por eso viven en `src/views/common/` — son **compartidos** entre vistas.
 
 #### 1.6.4. Comparación con el esqueleto del Paso 3
 
@@ -423,17 +508,8 @@ LoginView
 | `src/views/common/AlertMessage.jsx`      | La alerta de error                 |
 | `src/views/common/LoadingSpinner.jsx`    | El spinner de carga                |
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Conclusión:** el esqueleto del Paso 3 ya tiene **todos los archivos** que necesitamos. Solo falta **rellenarlos** con lógica real. Eso lo haremos en los pasos 3 (componentes), 4 (`useState`) y 6 (formularios).
+> **Conclusión:** el esqueleto del Paso 3 ya tiene **todos los archivos** que necesitamos. Solo falta **rellenarlos** con lógica real. Eso lo haremos en los pasos 3 (componentes), 4 (`useState`) y 6 (formularios).
 
-#### 1.6.5. Ejercicio para el estudiante
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Antes de continuar al paso 2**, abra el archivo `src/views/dashboard/DashboardView.jsx` del esqueleto y **responda por escrito** (en un papel o en un comentario del archivo):
-
-1. ¿Qué piezas del dashboard cree que **deberían** ser componentes separados?
-2. ¿Cuáles **no** deberían serlo (porque el navegador ya las tiene)?
-3. ¿Cuáles de esas piezas se **reutilizan** en otras vistas del proyecto?
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; **Pista:** mire el archivo `src/views/dashboard/` del proyecto original. Ya tiene `DashboardHeader`, `DashboardStats`, `UsersView`, `UserForm`, `UserDetails` como archivos separados. Esa es la respuesta "experta" — pero intente llegar a ella **usted mismo** antes de mirar.
 
 **<div align="right"><a href="#1-qué-es-react--mentalidad-de-componentes">Volver</a></div>**
 
@@ -524,9 +600,9 @@ npm run dev
 <div align="center">
   <table border="0">
     <tr>      
-      <td align="center">3. <a href="step0103.md">Estructura del Proyecto</a></td>
-      <td align="center"><a href="step00.md">Curso React</a></td>
-      <td align="center">2. <a href="step0202.md">JSX: HTML dentro de JavaScript</a></td>
+      <td align="center">3. <a href="step103.md">Estructura del Proyecto</a></td>
+      <td align="center"><a href="step000.md">Curso React</a></td>
+      <td align="center">2. <a href="step202.md">JSX: HTML dentro de JavaScript</a></td>
     </tr>
   </table>
 </div>

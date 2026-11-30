@@ -5,7 +5,7 @@
 <br>1.2. **[Instalar Node.js](#12-instalar-nodejs)**
 <br>1.3. **[Modificar Directivas en PowerShell](#13-modificar-directivas-en-powershell)**
 
-**<div align="center"><a href="step00.md">Curso React</a></div>**
+**<div align="center"><a href="step000.md">Curso React</a></div>**
 
 ---
 
@@ -94,8 +94,8 @@ npm --version # Debe mostrar v10.x.x o superior
   <table border="0">
     <tr>      
       <td align="center">1. <a href="#1-entorno-de-desarrollo">Entorno de Desarrollo</a></td>
-      <td align="center"><a href="step00.md">Curso React</a></td>
-      <td align="center">2. <a href="step0102.md">Configuración Inicial</a></td>
+      <td align="center"><a href="step000.md">Curso React</a></td>
+      <td align="center">2. <a href="step102.md">Configuración Inicial</a></td>
     </tr>
   </table>
 </div>

@@ -9,7 +9,7 @@
 <br>3.6. **[Solución de Problemas Comunes](#36--solución-de-problemas-comunes)**
 <br>3.7. **[Recursos Adicionales](#37--recursos-adicionales)**
 
-**<div align="center"><a href="step00.md">Curso React</a></div>**
+**<div align="center"><a href="step000.md">Curso React</a></div>**
 
 ---
 
@@ -205,10 +205,14 @@ frontend_web/
 
 #### 3.3.1. Ubicarse en la carpeta del proyecto
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Abrir la terminal integrada de VS Code (`CTRL + SHIFT + Ñ`) y navegar a `frontend_web/`:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Abrir otra terminal en VS Code (`CTRL + SHIFT + Ñ`):
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Dar click sobre el nombre la terminal y presionar `F2`, para colocarle el nombre `commands`:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Ubíquese en la carpeta `commands`:
 
 ```powershell
-cd frontend_web/
+cd 04_frontend_web
 ```
 
 #### 3.3.2. Crear la carpeta principal `src` (si no existe)
@@ -263,8 +267,6 @@ src
 ---
 
 ## 3.4. Creación de Archivos (vacíos)
-
-> 🎯 **Objetivo:** crear **todos los archivos** de la arquitectura MVC con un **comentario placeholder** en su interior, para que Vite/ESLint no se quejen y para que en el **Paso 4 — Codificación** solo tengamos que reemplazar el contenido.
 
 #### 3.4.1. Crear archivos de configuración
 
@@ -450,9 +452,9 @@ mkdir src\models -Force
 <div align="center">
   <table border="0">
     <tr>      
-      <td align="center">2. <a href="step0102.md">Configuración Inicial</a></td>
-      <td align="center"><a href="step00.md">Curso React</a></td>
-      <td align="center">1. <a href="step0201.md">¿Qué es React?</a></td>
+      <td align="center">2. <a href="step102.md">Configuración Inicial</a></td>
+      <td align="center"><a href="step000.md">Curso React</a></td>
+      <td align="center">1. <a href="step201.md">¿Qué es React?</a></td>
     </tr>
   </table>
 </div>
