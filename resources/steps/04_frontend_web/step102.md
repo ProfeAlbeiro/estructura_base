@@ -3,7 +3,7 @@
 
 2.1. **[Inicializar el proyecto con Vite](#21-inicializar-el-proyecto-con-vite)**
 <br>2.2. **[Instalar dependencias](#22-instalar-dependencias)**
-<br>2.3. **[Configuración Clave](#23-configuración-clave)**
+<br>2.3. **[Configuraciones Clave](#23-configuraciones-clave)**
 <br>2.4. **[Verificación](#24--verificación)**
 <br>2.5. **[Solución Problemas Comunes](#25--solución-de-problemas-comunes)**
 <br>2.6. **[Recursos Adicionales](#26--recursos-adicionales)**
@@ -75,6 +75,9 @@ create-vite v9.3.4
 │
 ◇  Which linter to use?
 │  ESLint
+│
+◇  Add Vite DevTools?
+│  Yes
 │
 ◇  Install with npm and start now?
 │  ● Yes / ○ No
@@ -148,63 +151,20 @@ frontend_web/
 └── vite.config.js         # Configuración de Vite
 ```
 
-#### 2.1.6. Apagar el servicio
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● Para frenar el servidor, en la terminal de VS Code presionar `CTRL + C`.
-
 **<div align="right"><a href="#2-configuración-inicial">Volver</a></div>**
 
 ---
 
 ## 2.2. Instalar dependencias
 
-#### 2.2.1. Instalar dependencias base
 
-```powershell
-npm install
-```
+#### 2.2.1. Apagar el servicio
 
-#### 2.2.2. Dependencias de producción (necesarias para la aplicación):
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● Para frenar el servidor, en la terminal de VS Code presionar `CTRL + C`.
 
-```bash
-npm install react@19.2.4 react-dom@19.2.4 react-router-dom@7.14.0 jwt-decode@4.0.0
-```
+#### 2.2.2. Reemplazar el código de `package.json`
 
-#### 2.2.3. Dependencias de desarrollo (solo para desarrollo):
-
-```bash
-npm install -D @vitejs/plugin-react@6.0.1 @eslint/js@9.39.4 eslint@9.39.4 eslint-plugin-react-hooks@7.0.1 eslint-plugin-react-refresh@0.5.2 globals@17.4.0 @types/react@19.2.14 @types/react-dom@19.2.3 vite@8.0.4
-```
-
-**📦 Resumen de dependencias con versiones exactas:**
-
-| Paquete                       | Versión | Tipo | Propósito                          |
-| ----------------------------- | ------- | ---- | ---------------------------------- |
-| **Dependencias de producción**|         |      |                                    |
-| react                         | 19.2.4  | prod | Biblioteca principal de React      |
-| react-dom                     | 19.2.4  | prod | Renderizado de React en el DOM     |
-| react-router-dom              | 7.14.0  | prod | Enrutamiento en React              |
-| jwt-decode                    | 4.0.0   | prod | Decodificar tokens JWT             |
-| **Dependencias de desarrollo**|         |      |                                    |
-| vite                          | 8.0.4   | dev  | Bundler y servidor de desarrollo   |
-| @vitejs/plugin-react          | 6.0.1   | dev  | Plugin de React para Vite          |
-| eslint                        | 9.39.4  | dev  | Linter de JavaScript               |
-| @eslint/js                    | 9.39.4  | dev  | Configuración base de ESLint       |
-| eslint-plugin-react-hooks     | 7.0.1   | dev  | Reglas para React Hooks            |
-| eslint-plugin-react-refresh   | 0.5.2   | dev  | Reglas para React Refresh          |
-| globals                       | 17.4.0  | dev  | Variables globales para ESLint     |
-| @types/react                  | 19.2.14 | dev  | Tipos de TypeScript para React     |
-| @types/react-dom              | 19.2.3  | dev  | Tipos de TypeScript para React DOM |
-
-**<div align="right"><a href="#2-configuración-inicial">Volver</a></div>**
-
----
-
-## 2.3. Configuración Clave
-
-#### 2.3.1. Verificar el archivo package.json
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Abre `package.json` y confirma que tenga estos scripts y dependencias:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Abre `package.json` y reemplaza el código con el siguiente:
 
 ```json
 {
@@ -238,7 +198,41 @@ npm install -D @vitejs/plugin-react@6.0.1 @eslint/js@9.39.4 eslint@9.39.4 eslint
 }
 ```
 
-#### 2.3.2. Configurar vite.config.js
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Eliminar el archivo `package-lock.json` y la carpeta `node_modules`:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Instalar las dependencias:
+
+```powershell
+npm install
+```
+
+**📦 Resumen de dependencias con versiones exactas:**
+
+| Paquete                       | Versión | Tipo | Propósito                          |
+| ----------------------------- | ------- | ---- | ---------------------------------- |
+| **Dependencias de producción**|         |      |                                    |
+| react                         | 19.2.4  | prod | Biblioteca principal de React      |
+| react-dom                     | 19.2.4  | prod | Renderizado de React en el DOM     |
+| react-router-dom              | 7.14.0  | prod | Enrutamiento en React              |
+| jwt-decode                    | 4.0.0   | prod | Decodificar tokens JWT             |
+| **Dependencias de desarrollo**|         |      |                                    |
+| vite                          | 8.0.4   | dev  | Bundler y servidor de desarrollo   |
+| @vitejs/plugin-react          | 6.0.1   | dev  | Plugin de React para Vite          |
+| eslint                        | 9.39.4  | dev  | Linter de JavaScript               |
+| @eslint/js                    | 9.39.4  | dev  | Configuración base de ESLint       |
+| eslint-plugin-react-hooks     | 7.0.1   | dev  | Reglas para React Hooks            |
+| eslint-plugin-react-refresh   | 0.5.2   | dev  | Reglas para React Refresh          |
+| globals                       | 17.4.0  | dev  | Variables globales para ESLint     |
+| @types/react                  | 19.2.14 | dev  | Tipos de TypeScript para React     |
+| @types/react-dom              | 19.2.3  | dev  | Tipos de TypeScript para React DOM |
+
+**<div align="right"><a href="#2-configuración-inicial">Volver</a></div>**
+
+---
+
+## 2.3. Configuraciones Clave
+
+#### 2.3.1. Configurar vite.config.js
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo `vite.config.js` con este contenido:
 
@@ -268,7 +262,7 @@ export default defineConfig({
 | `server.open`           | `true`      | Abre el navegador automáticamente      |
 | `define['process.env']` | `{}`        | Evita errores con variables de entorno |
 
-#### 2.3.3. Configurar ESLint (eslint.config.js)
+#### 2.3.2. Configurar ESLint (eslint.config.js)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo  `eslint.config.js` con este contenido:
 
@@ -315,7 +309,7 @@ export default defineConfig([
 | `globals: globals.browser` | Reconoce variables del navegador       |
 | `'no-unused-vars'`         | Previene variables sin usar            |
 
-#### 2.3.4. Verificar/Actualizar index.html
+#### 2.3.3. Verificar/Actualizar index.html
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Abre `index.html` y confirma que tenga este contenido:
 
@@ -343,7 +337,7 @@ export default defineConfig([
 - `div id="root"` — Contenedor principal de React
 - `script src="/src/main.jsx"` — Punto de entrada de la aplicación
 
-#### 2.3.5. Actualizar src/main.jsx
+#### 2.3.4. Actualizar src/main.jsx
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo `src/main.jsx` con este contenido:
 
@@ -361,7 +355,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 )
 ```
 
-#### 2.3.6. Actualizar src/App.jsx
+#### 2.3.5. Actualizar src/App.jsx
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Modifica el archivo `src/App.jsx` con este contenido:
 
