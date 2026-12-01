@@ -52,8 +52,6 @@ cd 04_frontend_web
 
 ```powershell
 npm create vite@latest . -- --template react
-npm install
-npm install -D vite@8.4.0
 ```
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; El punto `.` indica que cree el proyecto **en la carpeta actual**.

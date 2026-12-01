@@ -32,7 +32,7 @@
 2. **[Node.js y Express]()**
 
 ### 🧭 FRONTEND WEB
-1. **[React](resources/steps/04_frontend_web/step00.md)**
+1. **[React](resources/steps/04_frontend_web/step000.md)**
 2. **[Angular]()**
 3. **[Vue]()**
 

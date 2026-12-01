@@ -1,4 +1,4 @@
-## ANEXO 01: Trabajar con GitHub
+## Trabajar con GitHub
 
 1. [Instalar Git](#1-instalar-git)
 2. [Subir el proyecto a un repositorio 'Github'](#2-subir-el-proyecto-a-un-repositorio-github)
@@ -15,13 +15,13 @@
 #### 1.2. Instalar Git, siguiendo los pasos del instalador.
 
 
-<div align="right"><a href="#anexo-01-trabajar-con-github">Volver al Menú</a></div>
+<div align="right"><a href="#anexo-01-trabajar-con-github">Volver</a></div>
 
 ---
 ## 2. Subir el proyecto a un repositorio 'Github'
 &nbsp;
 
-Para evitar confusiones y seguir los pasos correctamente, la carpeta raíz del proyecto se llamará 'proyecto'.
+Para evitar confusiones y seguir los pasos correctamente, la carpeta raíz del proyecto se llamará `proyecto`.
 
 #### 2.1. Verificar que NO haya una cuenta de 'Github' asociada al computador
 
@@ -99,7 +99,7 @@ git push -u origin main
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Counting objects: 100% (3/3), done.
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Writing objects: 100% (3/3), 226 bytes | 226.00 KiB/s, done.
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To https://github.com/SenaProfeAlbeiro/proyecto.git
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To https://github.com/ProfeAlbeiro/estructura_base.git
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* [new branch]      main -> main
 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;branch 'main' set up to track 'origin/main'.
 
@@ -121,7 +121,7 @@ git commit -m "Comentario del cambio"
 git push 
 ```
 
-<div align="right"><a href="#anexo-01-trabajar-con-github">Volver al Menú</a></div>
+<div align="right"><a href="#anexo-01-trabajar-con-github">Volver</a></div>
 
 ---
 ## 3. Clonar un Repositorio 'Github'
@@ -153,10 +153,10 @@ git pull
 #### 3.3. Abrir el proyecto en Visual Studio Code.
 
 
-<div align="right"><a href="#anexo-01-trabajar-con-github">Volver al Menú</a></div>
+<div align="right"><a href="#anexo-01-trabajar-con-github">Volver</a></div>
 
 ---
 
-**<div align="center"><a href="../../../../README.md">Menú Principal</a></div>**
+**<div align="center"><a href="../../../../README.md">Proceso de Desarrollo</a></div>**
 
 ---

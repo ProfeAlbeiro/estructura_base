@@ -8,12 +8,12 @@
 #### 2. Crear un repositorio en Github
 
 &nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; Colocar el nombre del proyecto al Repositorio Creado 
-<br>&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; En caso de no tener cuenta en Github, crear una (**[Ver Anexo 01. Trabajar con Github](../02_git_github/step01.md)**).
+<br>&nbsp;&nbsp;&nbsp;&nbsp; ● &nbsp; En caso de no tener cuenta en Github, crear una (**[Trabajar con Github](../02_git_github/step01.md)**).
 
 #### 3. Asociar el Proyecto con Visual Studio Code
 
 ---
 
-**<div align="center"><a href="../../../../README.md">Menú Principal</a></div>**
+**<div align="center"><a href="../../../../README.md">Proceso de Desarrollo</a></div>**
 
 ---
